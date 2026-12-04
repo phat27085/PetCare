@@ -5,9 +5,6 @@ import java.awt.Insets;
 import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
 
-/**
- * File chạy chính cho hệ thống Quản lý Phòng khám Thú y PetCare.
- */
 public class QuanLyPhongKhamTest {
     public static void main(String[] args) {
         try {

@@ -64,12 +64,6 @@ import javax.swing.table.TableCellRenderer;
 import javax.swing.table.TableColumn;
 import javax.swing.table.TableModel;
 
-/**
- * Hệ thống Thiết kế (Design System) & Tiện ích dùng chung:
- * - Bảng màu, font chữ, icon vector Graphics2D (không phụ thuộc emoji/font ngoài)
- * - Nút bấm, ô nhập liệu focus-ring + placeholder, Card nổi khối, thanh cuộn mảnh
- * - Bảng JTable hover-row, Pill Badge trạng thái, định dạng tiền VNĐ, xuất CSV & In/Word.
- */
 public class XuatPhieuUtil {
 
     // Bảng màu thống nhất toàn ứng dụng
@@ -114,9 +108,7 @@ public class XuatPhieuUtil {
         MONEY_FMT = new DecimalFormat("#,##0", sym);
     }
 
-    /* ========================================================================
-       ICON VECTOR VẼ BẰNG GRAPHICS2D
-       ======================================================================== */
+    // Icon vẽ bằng Graphics2D
     public static Icon taoIcon(String name, int size, Color color) {
         return new Icon() {
             @Override public int getIconWidth() { return size; }
@@ -278,14 +270,11 @@ public class XuatPhieuUtil {
         };
     }
 
-    /* ========================================================================
-       NÚT BẤM HIỆN ĐẠI
-       ======================================================================== */
+    // Nút bấm tùy biến
     public static JButton taoNut(String text, Color bg) {
         return taoNut(text, bg, null);
     }
 
-    /** Tạo nút bo tròn hiện đại tự vẽ nền + hiệu ứng hover + tùy chọn icon vector. */
     public static JButton taoNut(String text, Color bg, String iconName) {
         JButton btn = new JButton(text) {
             private boolean hovered = false;
@@ -327,7 +316,6 @@ public class XuatPhieuUtil {
         return taoNutVien(text, null);
     }
 
-    /** Tạo nút nền trắng viền mảnh bo tròn dùng cho tác vụ phụ (Làm mới / Mới / Thoát). */
     public static JButton taoNutVien(String text, String iconName) {
         JButton btn = new JButton(text) {
             private boolean hovered = false;
@@ -366,7 +354,6 @@ public class XuatPhieuUtil {
         return btn;
     }
 
-    /** Tạo nút nền pastel nhạt dịu mắt (dùng cho nút phụ hoặc Đăng xuất tinh tế). */
     public static JButton taoNutSoft(String text, Color fg, Color bg, String iconName) {
         JButton btn = new JButton(text) {
             private boolean hovered = false;
@@ -405,7 +392,6 @@ public class XuatPhieuUtil {
         return btn;
     }
 
-    /** Tạo cụm nút lưới đều (1x4 hoặc 2x2) vừa khít bề rộng form bên phải, tránh tràn hoặc rớt dòng. */
     public static JPanel taoHangNutDeu(int rows, int cols, JButton... buttons) {
         JPanel p = new JPanel(new GridLayout(rows, cols, 6, 6));
         p.setOpaque(false);
@@ -419,14 +405,11 @@ public class XuatPhieuUtil {
         return p;
     }
 
-    /* ========================================================================
-       CARD BO TRÒN NỔI KHỐI & Ô NHẬP LIỆU FOCUS-RING
-       ======================================================================== */
+    // Card và ô nhập liệu
     public static JPanel taoCard(String title, Component content) {
         return taoCard(title, null, null, content);
     }
 
-    /** Tạo Card trắng bo tròn 12px có viền mảnh + bóng nhẹ + thanh tiêu đề hiện đại. */
     public static JPanel taoCard(String title, String subtitle, Component headerRight, Component content) {
         JPanel card = new JPanel(new BorderLayout()) {
             @Override
@@ -500,7 +483,6 @@ public class XuatPhieuUtil {
         return taoOInput(cols, null);
     }
 
-    /** Tạo ô nhập liệu bo góc có hiệu ứng viền Teal khi focus & hỗ trợ placeholder. */
     public static JTextField taoOInput(int cols, String placeholder) {
         JTextField tf = new JTextField(cols) {
             private boolean focused = false;
@@ -550,7 +532,6 @@ public class XuatPhieuUtil {
         return tf;
     }
 
-    /** Tạo ô nhập mật khẩu bo góc có hiệu ứng viền Teal khi focus & hỗ trợ placeholder. */
     public static JPasswordField taoOPassword(int cols, String placeholder) {
         JPasswordField pf = new JPasswordField(cols) {
             private boolean focused = false;
@@ -615,9 +596,7 @@ public class XuatPhieuUtil {
         spn.setPreferredSize(new Dimension(Math.max(72, d.width), 32));
     }
 
-    /* ========================================================================
-       SCROLLPANE & FORM CUỘN THANH MẢNH
-       ======================================================================== */
+    // ScrollPane
     public static JScrollPane lamDepScroll(JScrollPane sc) {
         return lamDepScroll(sc, true);
     }
@@ -634,7 +613,6 @@ public class XuatPhieuUtil {
         return sc;
     }
 
-    /** Bọc form nhập liệu bên phải neo lên trên cùng & cuộn được trên màn hình thấp. */
     public static JScrollPane taoPanelFormScroll(JPanel form, int prefWidth) {
         JPanel topWrap = new JPanel(new BorderLayout());
         topWrap.setBackground(Color.WHITE);
@@ -692,10 +670,7 @@ public class XuatPhieuUtil {
         };
     }
 
-    /* ========================================================================
-       BẢNG JTABLE HIỆN ĐẠI + PILL BADGE + CĂN CHỈNH CỘT
-       ======================================================================== */
-    /** Làm đẹp JTable: hàng cao 34px, đường kẻ ngang mảnh, hover hàng, header Teal chữ trắng. */
+    // Tùy biến JTable và badge trạng thái
     public static void lamDepBang(JTable table) {
         table.setFont(FONT_BODY);
         table.setRowHeight(34);
@@ -757,7 +732,6 @@ public class XuatPhieuUtil {
         table.setDefaultRenderer(Number.class, cellRenderer);
     }
 
-    /** Cấu hình độ rộng từng cột, căn lề trái/giữa/phải và bật cuộn ngang nếu nhiều cột. */
     public static void cauHinhCot(JTable table, int[] widths, int[] alignments, boolean horizontalScroll) {
         if (horizontalScroll) {
             table.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
@@ -801,7 +775,6 @@ public class XuatPhieuUtil {
         };
     }
 
-    /** Renderer vẽ nhãn trạng thái dạng Pill Badge bo tròn kèm chấm màu trực quan. */
     public static TableCellRenderer taoBadgeRenderer() {
         return new DefaultTableCellRenderer() {
             private String textVal = "";
@@ -825,7 +798,7 @@ public class XuatPhieuUtil {
                     setBackground(row % 2 == 0 ? Color.WHITE : COLOR_ALT_ROW);
                 }
 
-                // Bảng màu theo ngữ nghĩa trạng thái / loại
+                // Màu badge theo trạng thái
                 switch (textVal) {
                     case "Đã thanh toán", "Hoàn tất", "Hoàn thành", "Đang làm việc", "Đang kinh doanh", "Hoạt động", "Còn hàng" -> {
                         pillBg = new Color(220, 252, 231);
@@ -902,7 +875,6 @@ public class XuatPhieuUtil {
         };
     }
 
-    /** Tạo nhãn Pill nhỏ dùng trên Header Card / Sidebar. */
     public static JLabel taoBadgeNhan(String text, Color fg, Color bg) {
         JLabel lbl = new JLabel(text) {
             @Override
@@ -930,9 +902,7 @@ public class XuatPhieuUtil {
         return new Color(red, green, blue);
     }
 
-    /* ========================================================================
-       ĐỊNH DẠNG TIỀN, ESCAPE HTML, XUẤT CSV & XEM TRƯỚC / IN / WORD
-       ======================================================================== */
+    // Định dạng tiền, xuất CSV và in phiếu
     public static String formatTien(BigDecimal value) {
         return value == null ? "0 đ" : MONEY_FMT.format(value) + " đ";
     }
@@ -1094,7 +1064,7 @@ public class XuatPhieuUtil {
         return v;
     }
 
-    /** Tạo Icon mã QR chuyển khoản sắc nét theo nội dung giao dịch. */
+    // Tạo Icon mã QR chuyển khoản theo nội dung giao dịch
     public static Icon taoIconQR(String payload, int size) {
         return new Icon() {
             @Override public int getIconWidth() { return size; }
@@ -1148,10 +1118,5 @@ public class XuatPhieuUtil {
                 g2.dispose();
             }
         };
-    }
-
-    /** Căn lề trái (dùng khi gọi từ outside). */
-    public static Point centerOffset(Dimension outer, Dimension inner) {
-        return new Point((outer.width - inner.width) / 2, (outer.height - inner.height) / 2);
     }
 }

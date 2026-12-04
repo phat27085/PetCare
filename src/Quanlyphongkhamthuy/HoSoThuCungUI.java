@@ -39,13 +39,6 @@ import javax.swing.JTable;
 import javax.swing.SwingConstants;
 import javax.swing.table.DefaultTableModel;
 
-/**
- * Cửa sổ Hồ sơ Sức khỏe Trọn đời của 1 Thú cưng:
- * - Thẻ đầu trang hiện đại có huy hiệu thú cưng, thanh cảnh báo dị ứng, 2 ô KPI khám & chi phí
- * - Biểu đồ đường biến động cân nặng tô vùng gradient (đệm ngang chuẩn, không chồng chữ trục Y)
- * - Bảng Lịch sử khám bệnh (cuộn ngang đầy đủ 10 cột + Pill Badge) & Chi tiết đơn thuốc
- * - Xem trước / In / Xuất Hồ sơ bệnh án ra Word (.doc).
- */
 public class HoSoThuCungUI extends JDialog {
 
     private static final DateTimeFormatter FMT_DATE = DateTimeFormatter.ofPattern("dd/MM/yyyy");
@@ -80,7 +73,7 @@ public class HoSoThuCungUI extends JDialog {
         setLayout(new BorderLayout(10, 10));
         getContentPane().setBackground(XuatPhieuUtil.COLOR_BG);
 
-        // 1. Thẻ đầu trang thông tin thú cưng & chủ nuôi + 2 ô KPI mini
+        // 1. Thông tin thú cưng & chủ nuôi
         JPanel pHeaderBody = new JPanel(new BorderLayout(16, 10));
         pHeaderBody.setBackground(Color.WHITE);
         pHeaderBody.setBorder(BorderFactory.createEmptyBorder(12, 16, 12, 16));
@@ -160,7 +153,6 @@ public class HoSoThuCungUI extends JDialog {
         pLeftInfo.add(pAvatar, BorderLayout.WEST);
         pLeftInfo.add(pTextCols, BorderLayout.CENTER);
 
-        // 2 ô KPI mini bên phải
         JPanel pRightKpi = new JPanel(new GridLayout(1, 2, 10, 0));
         pRightKpi.setOpaque(false);
         pRightKpi.setPreferredSize(new Dimension(320, 74));
@@ -478,7 +470,7 @@ public class HoSoThuCungUI extends JDialog {
         return o == null ? "" : o.toString();
     }
 
-    /** Biểu đồ đường (Area + Line Chart) biến động cân nặng với vùng đệm ngang chống chồng chữ. */
+    // Biểu đồ đường biến động cân nặng
     private class BieuDoCanNang extends JPanel {
         BieuDoCanNang() {
             setBackground(Color.WHITE);
@@ -507,7 +499,6 @@ public class HoSoThuCungUI extends JDialog {
             int cw = Math.max(20, w - left - right);
             int ch = Math.max(20, h - top - bottom);
 
-            // Khoảng đệm bên trong để nhãn điểm đầu (vd 3.60 kg) không bao giờ chạm trục Y
             int padX = Math.min(46, Math.max(26, cw / 14));
             int plotLeft = left + padX;
             int plotW = Math.max(20, cw - padX * 2);
@@ -557,7 +548,6 @@ public class HoSoThuCungUI extends JDialog {
             }
 
             if (n > 1) {
-                // Tô vùng gradient xanh ngọc mờ bên dưới đường biểu đồ
                 Path2D area = new Path2D.Double();
                 area.moveTo(xs[0], top + ch);
                 for (int i = 0; i < n; i++) {

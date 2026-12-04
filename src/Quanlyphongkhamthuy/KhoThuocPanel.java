@@ -47,10 +47,6 @@ import javax.swing.SwingConstants;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableRowSorter;
 
-/**
- * Phân hệ Quản lý Kho thuốc, Nhà cung cấp, Phiếu nhập kho (tự cộng tồn + cập nhật HSD)
- * và Cảnh báo thuốc sắp hết hạn / tồn kho thấp với giao diện trực quan & tìm kiếm nhanh.
- */
 public class KhoThuocPanel extends JPanel {
 
     private static final DateTimeFormatter FMT_DATE = DateTimeFormatter.ofPattern("dd/MM/yyyy");
@@ -298,7 +294,7 @@ public class KhoThuocPanel extends JPanel {
         pnlPNLeft.add(XuatPhieuUtil.lamDepScroll(new JScrollPane(tblPN), true), BorderLayout.CENTER);
         bodyPN.add(pnlPNLeft, BorderLayout.CENTER);
 
-        // Form nhập kho ghép cặp gọn để không bao giờ cắt nút ở màn hình 1280x760
+        // Form nhập kho
         JPanel formPN = new JPanel();
         formPN.setBackground(Color.WHITE);
         formPN.setLayout(new BoxLayout(formPN, BoxLayout.Y_AXIS));

@@ -40,12 +40,6 @@ import javax.swing.JTable;
 import javax.swing.SwingConstants;
 import javax.swing.table.DefaultTableModel;
 
-/**
- * Màn hình Dashboard hiện đại:
- * - 4 thẻ KPI có biểu tượng vector & nhấp chuột điều hướng trực tiếp
- * - Biểu đồ cột Doanh thu (mốc trục làm tròn đẹp + hover xem chi tiết) & Biểu đồ Donut loài thú cưng
- * - Bảng Top Dịch vụ/Thuốc & Cảnh báo thuốc tồn thấp / sắp hết hạn kèm Pill Badge trạng thái.
- */
 public class BieuDoPanel extends JPanel {
 
     private JLabel lblKhachThuCung, lblLichHen, lblDoanhThu, lblThuocSapHet, lblCapNhatLuc;
@@ -108,7 +102,6 @@ public class BieuDoPanel extends JPanel {
         JPanel pCenter = new JPanel(new BorderLayout(12, 12));
         pCenter.setOpaque(false);
 
-        // 4 thẻ KPI bo tròn có icon tròn và tương tác hover + click chuyển trang
         JPanel pKpi = new JPanel(new GridLayout(1, 4, 12, 0));
         pKpi.setOpaque(false);
         lblKhachThuCung = new JLabel("0 KH / 0 TC");
@@ -126,7 +119,6 @@ public class BieuDoPanel extends JPanel {
                 XuatPhieuUtil.COLOR_WARNING, "alert", "khothuoc"));
         pCenter.add(pKpi, BorderLayout.NORTH);
 
-        // 2 hàng nội dung: Biểu đồ + Bảng thống kê
         JPanel pGrid = new JPanel(new GridLayout(2, 1, 0, 12));
         pGrid.setOpaque(false);
 
@@ -199,7 +191,6 @@ public class BieuDoPanel extends JPanel {
                 g2.setColor(hovered ? XuatPhieuUtil.phaMau(Color.WHITE, mau, 0.05f) : Color.WHITE);
                 g2.fillRoundRect(0, 0, w - 1, h - 2, 12, 12);
 
-                // Thanh điểm nhấn bo góc bên trái
                 g2.setClip(new RoundRectangle2D.Float(0, 0, w - 1, h - 2, 12, 12));
                 g2.setColor(mau);
                 g2.fillRect(0, 0, 5, h);
@@ -471,7 +462,7 @@ public class BieuDoPanel extends JPanel {
             double max = tinhTranDep(rawMax);
             lastMax = max;
 
-            // Vẽ 4 đường lưới ngang nét đứt + nhãn trục Y làm tròn đẹp
+            // Vẽ 4 đường lưới ngang và nhãn trục Y
             g2.setFont(new Font("Segoe UI", Font.PLAIN, 11));
             BasicStroke dash = new BasicStroke(1f, BasicStroke.CAP_BUTT, BasicStroke.JOIN_MITER, 10f, new float[]{4f, 4f}, 0f);
             for (int i = 0; i <= 4; i++) {
@@ -567,7 +558,6 @@ public class BieuDoPanel extends JPanel {
             int d = Math.max(106, Math.min(getHeight() - 32, (int) (getWidth() * 0.42)));
             int x = 30, y = (getHeight() - d) / 2;
 
-            // Vòng nền mềm phía sau
             g2.setColor(new Color(241, 245, 249));
             g2.fillOval(x - 4, y - 4, d + 8, d + 8);
 

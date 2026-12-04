@@ -11,10 +11,7 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.util.Properties;
 
-/**
- * Kết nối SQL Server qua JDBC (mssql-jdbc) và tiện ích băm mật khẩu SHA-256.
- * Thông số kết nối được lưu tại file db.properties ở thư mục gốc dự án.
- */
+// Kết nối SQL Server qua JDBC (cấu hình trong db.properties)
 public class DBConnection {
 
     private static final String CONFIG_FILE = "db.properties";
@@ -94,7 +91,7 @@ public class DBConnection {
         }
     }
 
-    /** Băm SHA-256 hex chữ thường (khớp với HASHBYTES('SHA2_256', ...) trong SQL Server). */
+    // Băm mật khẩu SHA-256 (hex chữ thường)
     public static String sha256(String raw) {
         try {
             MessageDigest md = MessageDigest.getInstance("SHA-256");

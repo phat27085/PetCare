@@ -31,9 +31,6 @@ import javax.swing.JPasswordField;
 import javax.swing.JTextField;
 import javax.swing.SwingConstants;
 
-/**
- * Màn hình Đăng nhập hiện đại cho Hệ thống Quản lý Phòng khám Thú y PetCare.
- */
 public class DangNhapUI extends JFrame {
 
     private JTextField txtTenDangNhap;
@@ -53,7 +50,6 @@ public class DangNhapUI extends JFrame {
         con.setLayout(new BorderLayout());
         con.setBackground(Color.WHITE);
 
-        // Panel thương hiệu bên trái với nền gradient Teal sâu + họa tiết trang trí
         JPanel pnLeft = new JPanel() {
             @Override
             protected void paintComponent(Graphics g) {
@@ -66,14 +62,12 @@ public class DangNhapUI extends JFrame {
                 g2.setPaint(gp);
                 g2.fillRect(0, 0, getWidth(), getHeight());
 
-                // Vòng tròn trang trí mờ tạo chiều sâu
                 g2.setColor(new Color(255, 255, 255, 14));
                 g2.fillOval(-55, -45, 190, 190);
                 g2.fillOval(getWidth() - 120, getHeight() - 130, 210, 210);
                 g2.setColor(new Color(45, 212, 191, 22));
                 g2.fillOval(getWidth() - 70, 45, 100, 100);
 
-                // Huy hiệu chữ thập thú y trung tâm
                 int cx = getWidth() / 2;
                 int cy = 104;
                 g2.setColor(new Color(255, 255, 255, 32));

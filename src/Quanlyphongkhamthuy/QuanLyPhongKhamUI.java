@@ -75,19 +75,12 @@ import javax.swing.Timer;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableRowSorter;
 
-/**
- * Cửa sổ chính Quản lý Phòng khám Thú y PetCare:
- * - Điều hướng Left Sidebar hiện đại với nhóm chức năng, biểu tượng vector, badge đếm trực tiếp & phân quyền RBAC
- * - Top Header Bar hiển thị tiêu đề trang, đồng hồ thời gian thực, Đổi mật khẩu & Đăng xuất
- * - CardLayout cho 7 phân hệ nghiệp vụ + Tìm kiếm/Lọc tức thì + Pill Badge trạng thái + Luồng thao tác liền mạch.
- */
 public class QuanLyPhongKhamUI extends JFrame {
 
     private static final DateTimeFormatter FMT_DATE = DateTimeFormatter.ofPattern("dd/MM/yyyy");
     private static final DateTimeFormatter FMT_DT = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
     private static final DateTimeFormatter FMT_CLOCK = DateTimeFormatter.ofPattern("dd/MM/yyyy  •  HH:mm:ss");
 
-    /** Phần tử gọn nhẹ hiển thị trong JComboBox (lưu cả Mã ID lẫn tên hiển thị). */
     private record ComboItem(int id, String label) {
         @Override public String toString() { return label; }
     }
@@ -97,7 +90,6 @@ public class QuanLyPhongKhamUI extends JFrame {
     private final String currentVaiTro;
     private final Integer currentMaBS;
 
-    // Shell điều hướng Sidebar + CardLayout
     private CardLayout cardLayout;
     private JPanel pCards;
     private JLabel lblPageTitle, lblPageSub, lblClock;
@@ -185,11 +177,11 @@ public class QuanLyPhongKhamUI extends JFrame {
         con.setLayout(new BorderLayout());
         con.setBackground(XuatPhieuUtil.COLOR_BG);
 
-        // 1. SIDEBAR TRÁI
+        // Sidebar trái
         JPanel pSidebar = taoSidebar();
         con.add(pSidebar, BorderLayout.WEST);
 
-        // 2. KHU VỰC NỘI DUNG BÊN PHẢI (Top Bar + CardLayout)
+        // Khu vực nội dung bên phải
         JPanel pRightMain = new JPanel(new BorderLayout());
         pRightMain.setBackground(XuatPhieuUtil.COLOR_BG);
         pRightMain.add(taoTopBar(), BorderLayout.NORTH);
@@ -444,7 +436,6 @@ public class QuanLyPhongKhamUI extends JFrame {
         return top;
     }
 
-    /** Chuyển phân hệ hiển thị theo tên cardKey và tải mới dữ liệu trang đó. */
     public void chonTrang(String cardKey) {
         if (!navButtons.containsKey(cardKey)) return;
         currentCardKey = cardKey;
@@ -493,9 +484,7 @@ public class QuanLyPhongKhamUI extends JFrame {
         setVisible(true);
     }
 
-    /* ========================================================================
-       2. PHÂN HỆ KHÁCH HÀNG & THÚ CƯNG
-       ======================================================================== */
+    // Tab Khách hàng & Thú cưng
     private JPanel taoTabKhachHangThuCung() {
         // Nửa trên: Khách hàng
         JPanel bodyKH = new JPanel(new BorderLayout(12, 8));
@@ -637,7 +626,7 @@ public class QuanLyPhongKhamUI extends JFrame {
         });
         bodyTC.add(taoScroll(tblTC), BorderLayout.CENTER);
 
-        // Form thú cưng ghép cặp để gọn chiều dọc và cuộn được
+        // Form thú cưng
         JPanel fTC = new JPanel();
         fTC.setBackground(Color.WHITE);
         fTC.setLayout(new BoxLayout(fTC, BoxLayout.Y_AXIS));
@@ -711,9 +700,7 @@ public class QuanLyPhongKhamUI extends JFrame {
                 0.42);
     }
 
-    /* ========================================================================
-       3. PHÂN HỆ BÁC SĨ & DỊCH VỤ / THUỐC
-       ======================================================================== */
+    // Tab Bác sĩ & Dịch vụ / Thuốc
     private JPanel taoTabBacSiDichVu() {
         JPanel bodyBS = new JPanel(new BorderLayout(12, 8));
         bodyBS.setBackground(Color.WHITE);
@@ -837,7 +824,7 @@ public class QuanLyPhongKhamUI extends JFrame {
         });
         bodyDV.add(taoScroll(tblDV), BorderLayout.CENTER);
 
-        // Form dịch vụ ghép cặp gọn
+        // Form dịch vụ
         JPanel fDV = new JPanel();
         fDV.setBackground(Color.WHITE);
         fDV.setLayout(new BoxLayout(fDV, BoxLayout.Y_AXIS));
@@ -912,9 +899,7 @@ public class QuanLyPhongKhamUI extends JFrame {
                 0.42);
     }
 
-    /* ========================================================================
-       4. PHÂN HỆ LỊCH HẸN KHÁM
-       ======================================================================== */
+    // Tab Lịch hẹn khám
     private JPanel taoTabLichHen() {
         JPanel root = new JPanel(new BorderLayout(12, 12));
         root.setBackground(XuatPhieuUtil.COLOR_BG);
@@ -1067,9 +1052,7 @@ public class QuanLyPhongKhamUI extends JFrame {
         return root;
     }
 
-    /* ========================================================================
-       5. PHÂN HỆ PHIẾU KHÁM & KÊ ĐƠN THUỐC
-       ======================================================================== */
+    // Tab Phiếu khám & Kê đơn thuốc
     private JPanel taoTabPhieuKham() {
         JPanel bodyPK = new JPanel(new BorderLayout(12, 8));
         bodyPK.setBackground(Color.WHITE);
@@ -1141,7 +1124,7 @@ public class QuanLyPhongKhamUI extends JFrame {
         });
         bodyPK.add(taoScroll(tblPK), BorderLayout.CENTER);
 
-        // Form Phiếu khám ghép cặp các ô ngắn & cuộn mảnh để không bao giờ khuất nút
+        // Form phiếu khám
         JPanel fPK = new JPanel();
         fPK.setBackground(Color.WHITE);
         fPK.setLayout(new BoxLayout(fPK, BoxLayout.Y_AXIS));
@@ -1284,7 +1267,7 @@ public class QuanLyPhongKhamUI extends JFrame {
         lblTongChiPhiPK.setFont(new Font("Segoe UI", Font.BOLD, 14));
         lblTongChiPhiPK.setForeground(XuatPhieuUtil.COLOR_PRIMARY_DARK);
         pTongStrip.add(lblTongChiPhiPK, BorderLayout.EAST);
-        JLabel lHintCT = new JLabel("Thuốc được tự động trừ/hoàn tồn kho theo giao dịch an toàn (ACID)");
+        JLabel lHintCT = new JLabel("Tồn kho thuốc tự động cập nhật khi thêm hoặc xóa đơn thuốc");
         lHintCT.setFont(XuatPhieuUtil.FONT_SMALL);
         lHintCT.setForeground(XuatPhieuUtil.COLOR_MUTED);
         pTongStrip.add(lHintCT, BorderLayout.WEST);
@@ -1296,9 +1279,7 @@ public class QuanLyPhongKhamUI extends JFrame {
                 0.56);
     }
 
-    /* ========================================================================
-       6. PHÂN HỆ HÓA ĐƠN & THANH TOÁN
-       ======================================================================== */
+    // Tab Hóa đơn & Thanh toán
     private JPanel taoTabHoaDon() {
         JPanel root = new JPanel(new BorderLayout(12, 12));
         root.setBackground(XuatPhieuUtil.COLOR_BG);
@@ -1386,7 +1367,6 @@ public class QuanLyPhongKhamUI extends JFrame {
         form.add(btnTaoHD);
         form.add(Box.createVerticalStrut(14));
 
-        // Đường phân cách mảnh
         JPanel sep = new JPanel();
         sep.setBackground(XuatPhieuUtil.COLOR_BORDER);
         sep.setMaximumSize(new Dimension(Integer.MAX_VALUE, 1));
@@ -1395,7 +1375,6 @@ public class QuanLyPhongKhamUI extends JFrame {
         form.add(sep);
         form.add(Box.createVerticalStrut(14));
 
-        // Thẻ tóm tắt số tiền thanh toán
         JPanel pPayCard = new JPanel() {
             @Override
             protected void paintComponent(Graphics g) {
@@ -1537,9 +1516,7 @@ public class QuanLyPhongKhamUI extends JFrame {
         }
     }
 
-    /* ========================================================================
-       BỘ LỌC TÌM KIẾM NHANH & LUỒNG CHUYỂN TIẾP NGHIỆP VỤ
-       ======================================================================== */
+    // Tìm kiếm và lọc dữ liệu
     private void locBacSi() {
         String kw = txtTimBS.getText().trim();
         sorterBS.setRowFilter(kw.isEmpty() ? null : RowFilter.regexFilter("(?i)" + Pattern.quote(kw)));
@@ -1693,9 +1670,7 @@ public class QuanLyPhongKhamUI extends JFrame {
         lblTongChiPhiPK.setText("Tổng chi phí phiếu khám: 0 đ");
     }
 
-    /* ========================================================================
-       NẠP DỮ LIỆU TỪ SQL SERVER & BADGE SIDEBAR
-       ======================================================================== */
+    // Tải dữ liệu từ SQL Server
     private void taiDuLieuNen() {
         taiKhachHang();
         taiThuCung();
@@ -2079,9 +2054,7 @@ public class QuanLyPhongKhamUI extends JFrame {
         }
     }
 
-    /* ========================================================================
-       XỬ LÝ LƯU / CẬP NHẬT / XÓA / IN PHIẾU
-       ======================================================================== */
+    // Xử lý CRUD và in phiếu
     private void luuKhachHang(boolean isUpdate) {
         String ten = txtTenKH.getText().trim();
         String sdt = txtSdtKH.getText().trim();
@@ -3283,9 +3256,7 @@ public class QuanLyPhongKhamUI extends JFrame {
         }
     }
 
-    /* ========================================================================
-       NÚT SIDEBAR TÙY BIẾN & HÀM TIỆN ÍCH
-       ======================================================================== */
+    // Nút sidebar tùy biến và hàm tiện ích
     private static class SidebarItemButton extends JButton {
         private final String iconName;
         private boolean active = false;
@@ -3482,9 +3453,7 @@ public class QuanLyPhongKhamUI extends JFrame {
         };
     }
 
-    /* ========================================================================
-       TIỆN ÍCH TÁC NGHIỆP THỰC TẾ: PHÍM TẮT, ĐIỀU HƯỚNG NHANH, QR THANH TOÁN
-       ======================================================================== */
+    // Phím tắt, chuyển trang nhanh và QR thanh toán
     private void caiDatPhimTat() {
         JComponent root = getRootPane();
         root.getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW).put(KeyStroke.getKeyStroke(KeyEvent.VK_F5, 0), "refreshAll");
