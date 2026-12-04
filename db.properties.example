@@ -1,0 +1,5 @@
+db.server=localhost\SQLEXPRESS
+db.port=
+db.database=QuanLyPhongKhamThuY
+db.user=sa
+db.password=YOUR_PASSWORD

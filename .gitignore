@@ -1,0 +1,7 @@
+db.properties
+account.txt
+build/
+dist/
+nbproject/private/
+*.class
+*.jar
