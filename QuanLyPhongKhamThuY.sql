@@ -1,12 +1,4 @@
-﻿/* ============================================================================
-   HỆ THỐNG QUẢN LÝ PHÒNG KHÁM THÚ Y (SQL Server / SSMS)
-   Database : QuanLyPhongKhamThuY
-   Mục đích : Tạo cơ sở dữ liệu, 11 bảng chuẩn 3NF, ràng buộc, chỉ mục,
-              View thống kê, Stored Procedure và dữ liệu mẫu cho bài tập Java.
-   Cách chạy: Mở file này bằng SQL Server Management Studio (SSMS)
-              đăng nhập tài khoản sa (hoặc sysadmin) và nhấn Execute (F5).
-   ============================================================================ */
-
+﻿-- Cơ sở dữ liệu Hệ thống Quản lý Phòng khám Thú y (SQL Server)
 SET NOCOUNT ON;
 GO
 
@@ -24,7 +16,7 @@ SET ANSI_NULLS ON;
 SET QUOTED_IDENTIFIER ON;
 GO
 
--- 2. Xóa các đối tượng cũ (theo đúng thứ tự phụ thuộc) để có thể chạy lại script sạch sẽ
+-- 2. Xóa các đối tượng cũ theo thứ tự phụ thuộc trước khi tạo lại
 IF OBJECT_ID(N'dbo.sp_CapNhatTongTienHoaDon', N'P') IS NOT NULL DROP PROCEDURE dbo.sp_CapNhatTongTienHoaDon;
 IF OBJECT_ID(N'dbo.vw_ThuocCanhBao', N'V')         IS NOT NULL DROP VIEW dbo.vw_ThuocCanhBao;
 IF OBJECT_ID(N'dbo.vw_ThongKeLoaiThuCung', N'V')    IS NOT NULL DROP VIEW dbo.vw_ThongKeLoaiThuCung;
@@ -45,9 +37,7 @@ IF OBJECT_ID(N'dbo.BacSi', N'U')            IS NOT NULL DROP TABLE dbo.BacSi;
 IF OBJECT_ID(N'dbo.KhachHang', N'U')        IS NOT NULL DROP TABLE dbo.KhachHang;
 GO
 
-/* ============================================================================
-   3. TẠO CÁC BẢNG DỮ LIỆU
-   ============================================================================ */
+-- 3. Tạo các bảng dữ liệu
 
 -- 3.1. Bảng Khách hàng (Chủ nuôi)
 CREATE TABLE dbo.KhachHang (
@@ -98,7 +88,7 @@ CREATE TABLE dbo.BacSi (
 );
 GO
 
--- 3.4. Bảng Tài khoản đăng nhập (mật khẩu lưu SHA-256 hex chữ thường, khớp Java UTF-8)
+-- 3.4. Bảng Tài khoản đăng nhập (mật khẩu lưu SHA-256)
 CREATE TABLE dbo.TaiKhoan (
     MaTK          INT IDENTITY(1,1) NOT NULL,
     TenDangNhap   VARCHAR(50)       NOT NULL,
@@ -273,9 +263,7 @@ CREATE TABLE dbo.PhieuNhapThuoc (
 );
 GO
 
-/* ============================================================================
-   4. CHỈ MỤC (INDEXES) TỐI ƯU TÌM KIẾM & THỐNG KÊ
-   ============================================================================ */
+-- 4. Chỉ mục tìm kiếm và thống kê
 CREATE NONCLUSTERED INDEX IX_ThuCung_MaKH          ON dbo.ThuCung(MaKH);
 CREATE NONCLUSTERED INDEX IX_LichHen_ThoiGian      ON dbo.LichHen(ThoiGianHen, TrangThai);
 CREATE NONCLUSTERED INDEX IX_PhieuKham_MaTC_Ngay   ON dbo.PhieuKham(MaTC, NgayKham DESC);
@@ -287,9 +275,7 @@ CREATE NONCLUSTERED INDEX IX_PhieuNhapThuoc_Ngay   ON dbo.PhieuNhapThuoc(NgayNha
 CREATE NONCLUSTERED INDEX IX_DichVuThuoc_HanSuDung ON dbo.DichVuThuoc(HanSuDung) WHERE Loai = N'Thuốc';
 GO
 
-/* ============================================================================
-   5. VIEW & STORED PROCEDURE HỖ TRỢ TRA CỨU / THỐNG KÊ
-   ============================================================================ */
+-- 5. View & Stored Procedure hỗ trợ tra cứu / thống kê
 
 -- 5.1. View hồ sơ thú cưng kèm thông tin chủ nuôi
 CREATE VIEW dbo.vw_HoSoThuCung
@@ -344,7 +330,7 @@ LEFT JOIN dbo.HoaDon AS hd ON ct.MaPK = hd.MaPK AND hd.TrangThai = N'Đã thanh 
 GROUP BY dv.MaDV, dv.TenDV, dv.Loai, dv.DonViTinh;
 GO
 
--- 5.4. View thống kê số lượng thú cưng theo loài (dùng cho biểu đồ Dashboard)
+-- 5.4. View thống kê số lượng thú cưng theo loài
 CREATE VIEW dbo.vw_ThongKeLoaiThuCung
 AS
 SELECT
@@ -398,14 +384,7 @@ BEGIN
 END
 GO
 
-/* ============================================================================
-   6. DỮ LIỆU MẪU (SEED DATA)
-   Lưu ý tài khoản đăng nhập demo (mật khẩu lưu dạng SHA-256):
-     - admin      / 123456   (Vai trò: Admin)
-     - bs_minh    / 123456   (Vai trò: BacSi)
-     - bs_lan     / 123456   (Vai trò: BacSi)
-     - letan_hoa  / 123456   (Vai trò: LeTan)
-   ============================================================================ */
+-- 6. Dữ liệu mẫu (tài khoản mẫu: admin / bs_minh / bs_lan / letan_hoa, mật khẩu: 123456)
 
 -- 6.1. Khách hàng
 INSERT INTO dbo.KhachHang (HoTen, SoDienThoai, Email, DiaChi) VALUES
@@ -437,7 +416,7 @@ INSERT INTO dbo.BacSi (HoTen, ChuyenKhoa, SoDienThoai, Email, TrangThai) VALUES
 (N'BS. Ngô Thanh Thảo',  N'Chẩn đoán hình ảnh',      '0981112224', 'thao.bs@petclinic.vn',  N'Tạm nghỉ');
 GO
 
--- 6.4. Tài khoản (mật khẩu mẫu: 123456 -> SHA-256 UTF-8/ASCII hex chữ thường)
+-- 6.4. Tài khoản (mật khẩu mẫu: 123456)
 DECLARE @Hash123456 VARCHAR(64) = LOWER(CONVERT(VARCHAR(64), HASHBYTES('SHA2_256', CAST('123456' AS VARCHAR(100))), 2));
 
 INSERT INTO dbo.TaiKhoan (TenDangNhap, MatKhauHash, HoTenHienThi, VaiTro, MaBS, TrangThai) VALUES
@@ -570,9 +549,7 @@ INSERT INTO dbo.PhieuNhapThuoc (MaNCC, MaDV, MaTK, NgayNhap, SoLuongNhap, GiaNha
 (2,  7, 1, '2026-11-12 15:40:00',  10, 132000, 'NEX-2611', '2026-12-20', N'Bổ sung thêm NexGard');
 GO
 
-/* ============================================================================
-   7. KIỂM TRA NHANH SỐ DÒNG DỮ LIỆU SAU KHI CHẠY SCRIPT
-   ============================================================================ */
+-- 7. Kiểm tra số dòng dữ liệu sau khi chạy script
 SELECT TOP 20
     SCHEMA_NAME(t.schema_id) AS SchemaName,
     t.name                   AS TableName,
